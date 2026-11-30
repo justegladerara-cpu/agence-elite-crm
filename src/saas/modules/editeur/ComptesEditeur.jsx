@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useDonnees, useEspace } from '../../noyau/espace.jsx';
 import { formatDate, formatDateHeure, ROLES, ROLES_PLATEFORME } from '../../noyau/format.js';
-import { Avatar, Badge, Bouton, Champ, DataTable, Erreur, MenuActions, Modale, PageHeader } from '../../ui/composants.jsx';
+import { Avatar, Badge, Bouton, Champ, DataTable, Erreur, MenuActions, Modale, PageHeader, Tabs } from '../../ui/composants.jsx';
+import QrPointComptes from './QrPointComptes.jsx';
 import { useVueEditeur } from './ClientsEditeur.jsx';
 import { confirmer } from '../../../ui.jsx';
 import { journalOperations, noterGeste } from '../../../modules/plateforme/index.js';
@@ -174,6 +175,8 @@ export default function ComptesEditeur() {
   const [modale, setModale] = useState(null);
   const [erreurAction, setErreurAction] = useState('');
   const superAdmin = roleEditeur === 'super_admin';
+  // Onglet « QR Point » : comptes QR Point créés par le super admin (même page, pas un système à part).
+  const [onglet, setOnglet] = useState(() => (/[?&]onglet=qrpoint/.test(window.location.hash) ? 'qrpoint' : 'tous'));
   const etablissements = useMemo(
     () => (vue?.clients ?? []).filter((c) => c.statut !== 'archive').flatMap((c) => c.etablissements.filter((e) => e.statut !== 'archive').map((e) => ({ ...e, client: c.nom }))),
     [vue]
@@ -209,8 +212,10 @@ export default function ComptesEditeur() {
         fil={[{ libelle: 'Agence Elite', href: '#/editeur' }, { libelle: 'Comptes' }]}
         titre="Comptes"
         sousTitre="Comptes de connexion, identifiants, mots de passe temporaires et équipe Agence Elite."
-        actions={<Bouton variante="principal" icone="plus" onClick={() => setModale({ type: 'nouveau' })}>Créer un compte</Bouton>}
+        actions={onglet === 'tous' && <Bouton variante="principal" icone="plus" onClick={() => setModale({ type: 'nouveau' })}>Créer un compte</Bouton>}
       />
+      {superAdmin && <Tabs onglets={[['tous', 'Tous les comptes'], ['qrpoint', 'QR Point']]} actif={onglet} onChange={setOnglet} />}
+      {superAdmin && onglet === 'qrpoint' ? <QrPointComptes /> : (<>
       <Erreur message={erreur || erreurAction} />
       <DataTable
         chargement={chargement}
@@ -256,6 +261,7 @@ export default function ComptesEditeur() {
           },
         ]}
       />
+      </>)}
       {modale?.type === 'nouveau' && (
         <ModaleNouveauCompte etablissements={etablissements} superAdmin={superAdmin} onFermer={() => setModale(null)} onCree={(id) => fait(`Compte ${id} créé`)} />
       )}

@@ -3218,3 +3218,24 @@
 .saas-admin .acces-secours summary { cursor: pointer; color: var(--texte-doux, inherit); font-weight: 500; }
 .saas-admin .acces-secours ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 
+
+/* Comptes QR Point (#/editeur/comptes, onglet « QR Point ») : création par le super admin, identifiants à copier une fois. */
+.saas-admin .qp-admin { display: grid; gap: 16px; }
+.saas-admin .qp-admin .titre-ligne { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.saas-admin .qp-admin .titre-ligne .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.saas-admin .qp-admin-mdp { display: grid; gap: 8px; border: 0; padding: 0; margin: 4px 0; }
+.saas-admin .qp-admin-mdp label { display: flex; gap: 8px; align-items: center; }
+.saas-admin .qp-admin-genere { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.04em; }
+.saas-admin .qp-admin-alerte { margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #f2c94c; background: #fff8e1; color: #6b4e00; font-size: 14px; line-height: 1.45; }
+.saas-admin .qp-admin-identifiants { display: grid; gap: 6px; margin: 0; }
+.saas-admin .qp-admin-identifiants div { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: baseline; }
+.saas-admin .qp-admin-identifiants dt { color: var(--texte-doux, #6b7280); font-size: 13px; }
+.saas-admin .qp-admin-identifiants dd { margin: 0; font-weight: 600; word-break: break-all; }
+.saas-admin .qp-admin-identifiants code { font-size: 16px; letter-spacing: 0.05em; }
+.saas-admin .qp-admin-copies { display: flex; flex-wrap: wrap; gap: 8px; }
+.saas-admin .qp-admin textarea, .saas-admin .qp-admin-identifiants + textarea { width: 100%; font-family: inherit; font-size: 14px; line-height: 1.45; }
+.saas-admin .qp-admin-journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 60vh; overflow: auto; }
+.saas-admin .qp-admin-journal li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--fond-doux, #f6f7f9); }
+@media (max-width: 560px) {
+  .saas-admin .qp-admin-identifiants div { grid-template-columns: 1fr; gap: 2px; }
+}
