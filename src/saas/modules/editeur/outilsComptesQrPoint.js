@@ -1,8 +1,8 @@
 // Outils des comptes QR Point (page « Comptes et accès », onglet QR Point). Aucun mot de passe n'est gardé ici.
 
-// Adresse où le client se connecte. Le domaine qr-point.agence-elite.fr n'est pas encore branché : on donne
-// l'adresse qui marche déjà dès la mise en ligne. À remplacer par https://qr-point.agence-elite.fr ensuite.
-export const LIEN_CONNEXION_QRPOINT = 'https://saas.agence-elite.fr/qrpoint';
+// Adresse où le client se connecte : le domaine dédié, branché et vérifié le 2026-11-30 (HTTPS valide).
+// L'ancienne adresse https://saas.agence-elite.fr/qrpoint marche toujours.
+export const LIEN_CONNEXION_QRPOINT = 'https://qr-point.agence-elite.fr';
 
 const ALPHABET_LETTRES = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
 const ALPHABET_CHIFFRES = '23456789';
