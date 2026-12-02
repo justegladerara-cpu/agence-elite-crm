@@ -209,7 +209,6 @@ ${corps(r)}
     <div><div class="pied-titre">Contact</div>
       <p class="pied-ligne">${ico('pin')}<span>${esc(SITE.adresse)}<br>${esc(SITE.ville)}<br>${esc(SITE.bp)}</span></p>
       <a class="pied-ligne" href="${telHref(SITE.tel1)}">${ico('phone')}<span>${esc(SITE.tel1)}</span></a>
-      <a class="pied-ligne" href="${telHref(SITE.tel2)}">${ico('phone')}<span>${esc(SITE.tel2)}</span></a>
       <a class="pied-ligne" href="mailto:${SITE.email}">${ico('mail')}<span>${esc(SITE.email)}</span></a>
     </div>
   </div>
@@ -1051,7 +1050,6 @@ PAGES.push({
     <aside class="coordonnees">
       <h2>Nos coordonnées</h2>
       <a class="coord" href="${telHref(SITE.tel1)}"><span class="pastille">${ico('phone')}</span><span><small>Téléphone et WhatsApp</small><strong>${esc(SITE.tel1)}</strong></span></a>
-      <a class="coord" href="${telHref(SITE.tel2)}"><span class="pastille">${ico('phone')}</span><span><small>Téléphone</small><strong>${esc(SITE.tel2)}</strong></span></a>
       <a class="coord" href="mailto:${SITE.email}"><span class="pastille">${ico('mail')}</span><span><small>E-mail</small><strong>${esc(SITE.email)}</strong></span></a>
       <div class="coord"><span class="pastille">${ico('pin')}</span><span><small>Adresse</small><strong>${esc(SITE.adresse)}</strong><span>${esc(SITE.ville)}, ${esc(SITE.bp)}</span></span></div>
       <iframe class="carte" title="Plan d'accès Agence Elite" loading="lazy" referrerpolicy="no-referrer-when-downgrade"

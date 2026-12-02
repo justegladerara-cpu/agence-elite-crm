@@ -25,7 +25,7 @@ Le site est édité par :
 | NIU | {{AE_NIU}} |
 | Siège social | {{AE_SIEGE}} |
 | Bureaux Agence Elite | 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo |
-| Téléphones | +242 05 522 29 68 (également WhatsApp) et +242 06 808 38 09 |
+| Téléphone et WhatsApp | +242 05 522 29 68 |
 | E-mail | contact@agence-elite.fr |
 | Site | https://www.agence-elite.fr |
 
@@ -99,7 +99,6 @@ Pour toute question sur le site ou pour signaler un contenu :
 
 - par e-mail : contact@agence-elite.fr ;
 - par téléphone ou WhatsApp : +242 05 522 29 68 ;
-- par téléphone : +242 06 808 38 09 ;
 - par courrier : Agence Elite, 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo.
 
 Retrouvez également Agence Elite sur instagram.com/agenceelitecg, facebook.com/agenceelitecg et linkedin.com/company/agenceelitecg.

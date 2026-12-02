@@ -6,7 +6,6 @@ export const SITE = {
   slogan: "L'innovation au service de votre succès",
   url: 'https://www.agence-elite.fr',
   tel1: '+242 05 522 29 68',
-  tel2: '+242 06 808 38 09',
   whatsapp: '242055222968',
   email: 'contact@agence-elite.fr',
   adresse: '10 avenue Stéphane Tchitchelle, Centre-ville',
