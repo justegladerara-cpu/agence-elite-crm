@@ -213,7 +213,7 @@ ${corps(r)}
       <a class="pied-ligne" href="mailto:${SITE.email}">${ico('mail')}<span>${esc(SITE.email)}</span></a>
     </div>
   </div>
-  <div class="conteneur pied-bas"><span>© ${new Date().getFullYear()} Agence Elite, enseigne de GROUPE 7M SERVICES SARL. Tous droits réservés.</span><span class="pied-legal"><a href="${r('mentions-legales/')}">Mentions légales</a><a href="${r('confidentialite/')}">Confidentialité</a><a href="${r('cookies/')}">Cookies</a><a href="${r('cgv/')}">CGV</a><a href="${r('boutique/cgv/')}">CGV Elite Store</a><a href="${r('recrutement/cgu')}">Elite Emploi</a></span></div>
+  <div class="conteneur pied-bas"><span>© ${new Date().getFullYear()} Agence Elite. Tous droits réservés.</span><span class="pied-legal"><a href="${r('mentions-legales/')}">Mentions légales</a><a href="${r('confidentialite/')}">Confidentialité</a><a href="${r('cookies/')}">Cookies</a><a href="${r('cgv/')}">CGV</a><a href="${r('boutique/cgv/')}">CGV Elite Store</a><a href="${r('recrutement/cgu')}">Elite Emploi</a></span></div>
 </footer>
 <a class="wa-flottant" href="${waLink('Bonjour Agence Elite, je souhaite parler de mon projet.')}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${SOCIAL.whatsapp}</a>
 <script>window.AE_SITE = ${SITE.supabaseUrl ? JSON.stringify({ url: SITE.supabaseUrl, cle: SITE.supabaseCle }) : 'null'}</script>
@@ -411,34 +411,93 @@ const heroOrbite = `<svg class="hero-orbite" viewBox="0 0 400 400" aria-hidden="
 // ---------- Pages ----------
 const PAGES = []
 
-// Accueil
+// Accueil : page de vente construite selon la méthode d'Alex Hormozi ($100M Offers) :
+// promesse claire → preuves → problème → équation de valeur → offre empilée (diagnostic gratuit) → engagements
+// (inversion du risque) → chemins par résultat → méthode → pourquoi maintenant → objections (FAQ) → appel final.
+// Règle : aucun chiffre, témoignage ni garantie inventés. Chaque engagement reprend ce que le site promet déjà
+// (pages solutions, FAQ, méthode). Sur le web, seule la marque « Agence Elite » apparaît.
+const WA_DIAG = 'Bonjour Agence Elite, je souhaite réserver mon diagnostic gratuit de 20 minutes.'
+const ctaDiag = (r, txt = 'Réserver mon diagnostic gratuit') => `<div class="boutons">
+        <a class="btn btn-rouge" href="${r('contact/')}">${txt} ${ico('arrow')}</a>
+        <a class="btn btn-ligne" href="${waLink(WA_DIAG)}" target="_blank" rel="noopener">${SOCIAL.whatsapp} Sur WhatsApp</a>
+      </div>`
+// Chemins par résultat : chaque carte mène à une page existante, à un site existant ou à WhatsApp avec un message prérempli
+const CHEMINS = [
+  {
+    icone: 'megaphone',
+    resultat: 'Être trouvé et choisi',
+    pour: 'Vos clients vous cherchent sur Google, Facebook et WhatsApp. Ils doivent tomber sur vous, pas sur votre concurrent.',
+    liens: [
+      ['Réseaux sociaux et publicité', 'solutions/communication-digitale/'],
+      ['Site internet et Google', 'solutions/agence-web/'],
+      ['Logo, affiches, flyers', 'solutions/creation-graphique/'],
+      ['Vidéo et spots', 'solutions/creation-audiovisuelle/'],
+      ['Impression tous supports', 'solutions/impression/'],
+    ],
+  },
+  {
+    icone: 'invoice',
+    resultat: 'Encaisser sans perte et tout piloter',
+    pour: 'Caisse, stock, factures et rapports dans un seul outil : vous savez chaque jour ce qui entre, ce qui sort et où.',
+    liens: [
+      ['Logiciel de caisse et de gestion (ERP)', 'solutions/erp/'],
+      ['Menu QR Point pour restaurants et bars', 'wa:Bonjour Agence Elite, je souhaite des informations sur QR Point.'],
+      ['Démonstration interactive', '#apercu-gestion'],
+    ],
+  },
+  {
+    icone: 'shield',
+    resultat: 'Une informatique qui ne vous lâche pas',
+    pour: 'Moins de pannes, des données protégées, des équipes qui travaillent ensemble et l\'IA là où elle fait gagner du temps.',
+    liens: [
+      ['Informatique et cybersécurité', 'solutions/services-informatiques/'],
+      ['Microsoft 365', 'solutions/microsoft-365/'],
+      ['Intelligence artificielle', 'solutions/intelligence-artificielle/'],
+    ],
+  },
+  {
+    icone: 'factory',
+    resultat: 'Des équipes et du matériel prêts',
+    pour: 'Pour les entreprises industrielles et les chantiers : les bonnes personnes, formées et équipées, au bon moment.',
+    liens: [
+      ['Recruter avec Elite Emploi', 'https://emploi.agence-elite.fr'],
+      ['Mise à disposition de personnel', 'wa:Bonjour Agence Elite, je souhaite parler de mise à disposition de personnel.'],
+      ['Formation professionnelle', 'wa:Bonjour Agence Elite, je souhaite parler de formation professionnelle.'],
+      ['Équipements, EPI et fournitures industrielles', 'wa:Bonjour Agence Elite, je souhaite un devis pour des équipements ou des EPI.'],
+      ['Services industriels', 'wa:Bonjour Agence Elite, je souhaite parler de services industriels.'],
+    ],
+  },
+]
+const lienChemin = ([txt, cible], r) => {
+  if (cible.startsWith('wa:')) return `<a href="${waLink(cible.slice(3))}" target="_blank" rel="noopener">${ico('chat')}<span>${esc(txt)}</span></a>`
+  if (cible.startsWith('http')) return `<a href="${cible}" target="_blank" rel="noopener">${ico('arrow')}<span>${esc(txt)}</span></a>`
+  return `<a href="${cible.startsWith('#') ? cible : r(cible)}">${ico('arrow')}<span>${esc(txt)}</span></a>`
+}
+
 PAGES.push({
   chemin: '',
-  titre: "Agence Elite | Web, communication et IA à Pointe-Noire",
-  description: "Agence de marketing 360 à Pointe-Noire : réseaux sociaux, sites internet, création graphique, impression, intelligence artificielle, Microsoft 365 et ERP.",
+  titre: 'Agence Elite | Plus de clients, une gestion sans perte, à Pointe-Noire',
+  description: "Communication, sites internet, logiciel de caisse et de gestion, informatique, recrutement et équipements : un seul partenaire à Pointe-Noire. Diagnostic gratuit de 20 minutes.",
   corps: (r) => `
 <section class="hero">
   <div class="hero-fond" aria-hidden="true"></div>
   <div class="conteneur hero-grille">
     <div class="hero-txt">
-      <p class="surtitre">Agence de marketing 360 en République du Congo</p>
-      <h1>Communication, marketing digital et technologies <span class="rouge">au service de votre succès.</span></h1>
-      <p class="hero-lead">Agence Elite réunit sous un même toit la création, le web, l'intelligence artificielle et l'informatique d'entreprise, pour transformer vos idées en résultats concrets.</p>
-      <div class="boutons">
-        <a class="btn btn-rouge" href="${r('contact/')}">Parlez-nous de votre projet ${ico('arrow')}</a>
-        <a class="btn btn-ligne" href="${r('solutions/')}">Découvrir nos solutions</a>
-      </div>
+      <p class="surtitre">Pour les commerces, restaurants, PME et industries du Congo</p>
+      <h1>Plus de clients, une gestion sans perte, <span class="rouge">un seul partenaire.</span></h1>
+      <p class="hero-lead">Communication, site internet, logiciel de caisse et de gestion, informatique, recrutement et équipements : Agence Elite s'occupe de tout, de l'idée au résultat. Vous gardez un seul interlocuteur.</p>
+      ${ctaDiag(r)}
       <ul class="hero-points">
-        <li>${ico('check')}9 expertises réunies</li>
-        <li>${ico('check')}Un interlocuteur unique</li>
-        <li>${ico('check')}Basés à Pointe-Noire</li>
+        <li>${ico('check')}Diagnostic gratuit de 20 minutes</li>
+        <li>${ico('check')}Devis écrit avant de commencer</li>
+        <li>${ico('check')}Tout ce que nous créons vous appartient</li>
       </ul>
     </div>
     <div class="hero-visuel">
       ${heroOrbite}
       ${photo(PHOTOS.hero[0], PHOTOS.hero[1], { cle: 'accueil', w: 1200, ws: [600, 900, 1200, 1600], sizes: '(max-width: 900px) 100vw, 580px', eager: true })}
-      <div class="hero-badge b1">${ico('megaphone')}<span><strong>Réseaux sociaux</strong><small>Gestion et publicité</small></span></div>
-      <div class="hero-badge b2">${ico('spark')}<span><strong>Intelligence artificielle</strong><small>Chatbots et automatisation</small></span></div>
+      <div class="hero-badge b1">${ico('megaphone')}<span><strong>Être trouvé</strong><small>Réseaux, site, Google</small></span></div>
+      <div class="hero-badge b2">${ico('invoice')}<span><strong>Tout piloter</strong><small>Caisse, stock, factures</small></span></div>
     </div>
   </div>
   <div class="conteneur confiance">
@@ -448,76 +507,148 @@ PAGES.push({
 </section>
 ${bandeChiffres()}
 
-<section class="section">
+<section class="section" id="probleme">
   <div class="conteneur">
-    <div class="ia">
-      <div class="ia-txt">
-        <p class="surtitre clair">Intelligence artificielle intégrée</p>
-        <h2>L'IA dans vos outils, pour aller plus vite et décider mieux</h2>
-        <p>Nous intégrons l'intelligence artificielle là où elle vous fait gagner du temps : dans vos échanges clients, vos contenus et vos données.</p>
-        <a class="btn btn-blanc" href="${r('solutions/intelligence-artificielle/')}">Découvrir l'IA ${ico('arrow')}</a>
+    <div class="titre-section">
+      <p class="surtitre">Vous vous reconnaissez ?</p>
+      <h2>Ce qui fait perdre de l'argent aux entreprises d'ici, chaque mois</h2>
+      <p>Ce ne sont pas de grands problèmes. Ce sont de petites fuites, tous les jours, qui finissent par coûter cher.</p>
+    </div>
+    <ul class="douleurs">
+      ${[
+        ['Vos clients ne vous trouvent pas', 'Pas de site, une page Facebook qui dort : ils achètent chez celui qu\'ils voient en premier.'],
+        ['L\'argent de la caisse ne correspond pas', 'Ventes notées à la main, stock compté de tête : impossible de savoir où part la différence.'],
+        ['Tout passe par des fichiers Excel', 'Les mêmes chiffres saisis trois fois, des rapports qui arrivent trop tard pour décider.'],
+        ['L\'informatique vous arrête', 'Une panne, un virus, un mot de passe perdu, et c\'est une journée de travail qui s\'envole.'],
+        ['Recruter prend des semaines', 'Des dizaines de CV à trier, et toujours pas la bonne personne au bon poste.'],
+        ['Trop de prestataires', 'Un pour le logo, un pour le site, un pour l\'informatique : personne ne se sent responsable du résultat.'],
+      ]
+        .map(([t, d]) => `<li>${ico('close')}<span><strong>${t}</strong>${d}</span></li>`)
+        .join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-sombre" id="valeur">
+  <div class="conteneur">
+    <div class="titre-section clair">
+      <p class="surtitre clair">Notre façon de travailler</p>
+      <h2>Le résultat que vous voulez, plus vite, avec moins d'efforts et sans risque</h2>
+      <p>Un projet vaut quelque chose pour vous s'il vous rapproche de votre objectif, si vous êtes sûr que ça va marcher, si ça va vite et si ça ne vous demande pas tout votre temps. Nous travaillons sur ces quatre points.</p>
+    </div>
+    <div class="equation">
+      ${[
+        ['target', 'Votre objectif, pas un catalogue', 'Nous partons de ce que vous voulez obtenir : plus de clients, moins de pertes, une équipe plus efficace. La solution vient après.'],
+        ['shield', 'Plus de certitude', 'Plan d\'action écrit, devis détaillé, planning fixé au départ et points réguliers pendant la réalisation.'],
+        ['clock', 'Moins d\'attente', 'Un site vitrine est généralement en ligne en deux à quatre semaines. Un logiciel peut démarrer avec un seul module.'],
+        ['hands', 'Moins d\'efforts pour vous', 'Nous créons, installons, reprenons vos fichiers Excel et formons votre équipe. Vous gardez un seul interlocuteur.'],
+      ]
+        .map(([i, t, d]) => `<div class="eq-carte">${ico(i)}<strong>${t}</strong><span>${d}</span></div>`)
+        .join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="offre">
+  <div class="conteneur">
+    <div class="offre">
+      <div class="offre-tete">
+        <p class="surtitre">Pour commencer</p>
+        <h2>Le diagnostic Elite : 20 minutes, gratuit, sans engagement</h2>
+        <p>Avant de vous vendre quoi que ce soit, nous regardons où votre entreprise perd des clients, du temps ou de l'argent. Voici ce que vous recevez.</p>
       </div>
-      <div class="ia-grille">
+      <ol class="pile">
         ${[
-          ['chat', 'Assistants conversationnels', 'Un chatbot WhatsApp ou sur votre site qui répond 24 h sur 24.'],
-          ['clock', 'Automatisation', 'Relances, devis et rapports faits sans ressaisie.'],
-          ['pen', 'Contenus assistés', 'Textes et visuels produits plus vite, relus par nos équipes.'],
-          ['grid', 'Aide à la décision', 'Vos données transformées en tableaux de bord clairs.'],
+          ['Un échange de 20 minutes', 'Par téléphone ou sur WhatsApp. Vous parlez de votre activité et de votre objectif, nous écoutons.'],
+          ['Vos priorités, dans le bon ordre', 'Ce qui vous rapportera le plus vite, et ce qui peut attendre.'],
+          ['Un plan d\'action clair', 'Les étapes, ce que nous faisons et ce dont nous avons besoin de vous.'],
+          ['Un planning et un devis détaillé, par écrit', 'Vous connaissez le prix et les délais avant de décider. Pas de surprise.'],
         ]
-          .map(([i, t, d]) => `<div class="ia-carte">${ico(i)}<strong>${t}</strong><span>${d}</span></div>`)
+          .map(([t, d]) => `<li>${ico('check')}<span><strong>${t}</strong>${d}</span></li>`)
           .join('')}
+      </ol>
+      <div class="offre-prix">
+        <p><span>Ce que coûte le diagnostic</span><strong>0 FCFA</strong></p>
+        <p class="petit">Vous repartez avec le plan, même si vous décidez de ne pas travailler avec nous.</p>
+        ${ctaDiag(r, 'Je réserve mon diagnostic')}
       </div>
     </div>
   </div>
 </section>
 
-${vitrineSaas(r)}
+<section class="section section-douce" id="engagements">
+  <div class="conteneur">
+    <div class="titre-section">
+      <p class="surtitre">Inclus dans nos projets</p>
+      <h2>Ce que vous obtenez en plus, sans le demander</h2>
+      <p>Ce qui fait la différence après la livraison est déjà compris dans nos projets.</p>
+    </div>
+    <div class="bonus">
+      ${[
+        ['cap', 'La formation de votre équipe', 'Vous devenez autonome : modifier vos textes et photos, utiliser le logiciel, gérer vos comptes.'],
+        ['box', 'La reprise de vos données', 'Pour un logiciel de gestion, vos fichiers Excel et vos historiques sont importés.'],
+        ['shield', 'Sauvegardes et accès sécurisés', 'Les bonnes pratiques de cybersécurité font partie du projet, pas d\'une option.'],
+        ['invoice', 'Les fichiers sources livrés', 'Logo, site, comptes et données : tout ce que nous créons pour vous vous appartient.'],
+        ['chat', 'Un seul interlocuteur', 'Une personne qui connaît votre dossier, du premier échange au suivi.'],
+        ['heart', 'Le suivi après livraison', 'Nous restons disponibles pour les questions et les évolutions.'],
+      ]
+        .map(([i, t, d]) => `<div class="bonus-carte"><span class="pastille">${ico(i)}</span><strong>${t}</strong><span>${d}</span></div>`)
+        .join('')}
+    </div>
+    <div class="engagements">
+      <div>
+        ${ico('shield', 'grand')}
+        <h3>Nos engagements, pour que vous ne preniez aucun risque</h3>
+      </div>
+      <ul class="liste-check">
+        <li>${ico('check')}<span><strong>Rien à payer pour savoir.</strong> Le diagnostic et le devis sont gratuits.</span></li>
+        <li>${ico('check')}<span><strong>Le prix avant le travail.</strong> Un devis détaillé et un planning écrits avant de commencer.</span></li>
+        <li>${ico('check')}<span><strong>Vous validez chaque étape.</strong> Logo affiné jusqu'à votre accord, publications validées avant diffusion.</span></li>
+        <li>${ico('check')}<span><strong>Vous restez propriétaire.</strong> Site, comptes, fichiers sources et données clients sont à vous.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<section class="section section-douce" id="solutions">
+<section class="section" id="solutions">
   <div class="conteneur">
     <div class="titre-section">
       <p class="surtitre">Nos solutions</p>
-      <h2>Toutes les expertises pour développer votre entreprise</h2>
-      <p>De la première impression à la gestion quotidienne, chaque solution est pensée pour produire un résultat mesurable.</p>
+      <h2>Choisissez le résultat que vous voulez</h2>
+      <p>Commencez par ce qui compte le plus aujourd'hui. Le reste peut venir ensuite, avec le même interlocuteur.</p>
     </div>
-    <div class="grille-sol">${SOLUTIONS.map((s) => carteSolution(s, r)).join('')}</div>
+    <div class="chemins">
+      ${CHEMINS.map(
+        (c) => `<div class="chemin"><span class="pastille">${ico(c.icone)}</span><h3>${esc(c.resultat)}</h3><p>${esc(c.pour)}</p><div class="chemin-liens">${c.liens.map((l) => lienChemin(l, r)).join('')}</div></div>`,
+      ).join('')}
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="conteneur">
-    <div class="titre-section">
-      <p class="surtitre">Votre secteur</p>
-      <h2>Des solutions adaptées à votre métier</h2>
-      <p>Commerçants, restaurateurs, industriels ou associations : nous partons de vos enjeux, pas d'un catalogue.</p>
-    </div>
-    <div class="grille-sect">${SECTEURS.map(
-      (s) => `<a class="carte-sect avec-photo" href="${r('secteurs/#' + s.slug)}"><span class="sect-img">${photo(s.photo, s.titre, { cle: `secteur-${s.slug}`, w: 600, ws: [400, 600, 900], sizes: '(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 380px' })}<span class="pastille">${ico(s.icone)}</span></span><strong>${esc(s.titre)}</strong><span>${esc(s.besoin)}</span></a>`,
-    ).join('')}</div>
-  </div>
-</section>
+${vitrineSaas(r, { surtitre: 'Voyez par vous-même', titre: 'Caisse, stock et factures réunis dans un seul tableau de bord' })}
 
 <section class="section section-douce">
   <div class="conteneur">
     <div class="titre-section">
-      <p class="surtitre">Sur le terrain</p>
-      <h2>Au plus près des entrepreneurs d'ici</h2>
-      <p>Commerçants, artisans, créateurs et équipes de bureau : nous travaillons avec ceux qui font vivre l'économie locale.</p>
+      <p class="surtitre">Pour qui</p>
+      <h2>Pour ceux qui font vivre l'économie d'ici</h2>
+      <p>Commerçants, restaurateurs, artisans, équipes de bureau et industriels : nous travaillons avec vous, à Pointe-Noire et à distance dans tout le pays.</p>
     </div>
     <div class="mosaique">${PHOTOS.terrain.map(([id, alt], i) => `<figure class="m${i}">${photo(id, alt, { cle: `terrain-${i + 1}`, w: 700, ws: [400, 700, 1000], sizes: '(max-width: 600px) 100vw, 50vw' })}<figcaption>${esc(alt)}</figcaption></figure>`).join('')}</div>
+    <p class="centre lien-secteurs"><a class="lien-fleche" href="${r('secteurs/')}">Voir les solutions par secteur ${ico('arrow')}</a></p>
   </div>
 </section>
 
 <section class="section section-sombre">
   <div class="conteneur">
     <div class="titre-section clair">
-      <p class="surtitre">Notre méthode</p>
-      <h2>Un accompagnement en quatre étapes</h2>
-      <p>Le même processus éprouvé pour chaque projet, du simple flyer à l'intégration d'un ERP.</p>
+      <p class="surtitre clair">Comment ça se passe</p>
+      <h2>Quatre étapes, du premier appel au résultat</h2>
+      <p>Le même processus pour chaque projet, du simple flyer à l'installation d'un logiciel de gestion.</p>
     </div>
     <ol class="etapes">
       ${[
-        ['Écoute et diagnostic', 'Nous comprenons vos objectifs, vos clients et vos contraintes.'],
+        ['Diagnostic gratuit', 'Nous comprenons vos objectifs, vos clients et vos contraintes.'],
         ['Proposition', 'Un plan d\'action clair, un planning et un devis détaillé.'],
         ['Réalisation', 'Nos équipes créent, développent et installent, avec des points réguliers.'],
         ['Formation et suivi', 'Vous êtes autonome, et nous restons disponibles pour la suite.'],
@@ -525,29 +656,48 @@ ${vitrineSaas(r)}
         .map(([t, d], i) => `<li><span class="num">${i + 1}</span><strong>${t}</strong><span>${d}</span></li>`)
         .join('')}
     </ol>
+    <div class="boutons centre">
+      <a class="btn btn-rouge" href="${r('contact/')}">Commencer par l'étape 1 ${ico('arrow')}</a>
+    </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="maintenant">
   <div class="conteneur deux-col">
     <div>
-      <p class="surtitre">Pourquoi Agence Elite</p>
-      <h2>Bien plus qu'une agence de marketing</h2>
-      <p>Fondée avec passion et créativité, Agence Elite est née d'une vision audacieuse : créer un lieu où l'innovation, la créativité et l'engagement envers l'excellence se rencontrent.</p>
-      <ul class="liste-check">
-        ${VALEURS.map(([t, d]) => `<li>${ico('check')}<span><strong>${t}.</strong> ${d}</span></li>`).join('')}
-      </ul>
-      <a class="lien-fleche" href="${r('agence/')}">Découvrir l'agence ${ico('arrow')}</a>
+      <p class="surtitre">Pourquoi maintenant</p>
+      <h2>Attendre coûte plus cher que commencer</h2>
+      <p>Chaque mois sans site, vos clients trouvent quelqu'un d'autre. Chaque mois sans suivi de caisse et de stock, les écarts continuent. Chaque panne non prévenue coûte une journée de travail.</p>
+      <p>Le diagnostic ne vous coûte que 20 minutes. Au pire, vous repartez avec un plan clair et gratuit.</p>
+      ${ctaDiag(r)}
     </div>
     <div class="securite">
-      ${ico('shield', 'grand')}
-      <h3>Vos données restent les vôtres</h3>
-      <p>Sites, comptes, fichiers sources et données clients : tout ce que nous créons pour vous vous appartient. Accès sécurisés, sauvegardes et bonnes pratiques de cybersécurité sont inclus dans nos projets.</p>
-      <div class="badges"><span>Sauvegardes</span><span>Accès sécurisés</span><span>Fichiers sources livrés</span><span>Confidentialité</span></div>
+      ${ico('target', 'grand')}
+      <h3>Pas besoin d'avoir tout prévu</h3>
+      <p>Vous ne savez pas par où commencer ? C'est justement le rôle du diagnostic. Dites-nous votre activité et votre objectif, nous vous disons quoi faire en premier.</p>
+      <div class="badges"><span>Commerces</span><span>Restaurants</span><span>PME</span><span>Industrie</span><span>Associations</span></div>
     </div>
   </div>
 </section>
-${blocCta(r)}`,
+
+<section class="section section-douce" id="questions">
+  <div class="conteneur deux-col haut">
+    <div>
+      <p class="surtitre">Questions fréquentes</p>
+      <h2>Ce que nos clients demandent avant de se lancer</h2>
+      <p>Une autre question ? <a href="${waLink('Bonjour Agence Elite, j\'ai une question : ')}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>, nous répondons rapidement.</p>
+    </div>
+    ${faqBloc([
+      ['Combien ça coûte ?', 'Chaque entreprise est différente, donc chaque projet a son devis écrit, après le diagnostic gratuit. Vous connaissez le prix et les délais avant de vous engager.'],
+      ['Mon entreprise est petite, est-ce pour moi ?', 'Oui. Vous pouvez commencer par une seule chose : un logo, une page, un module du logiciel. Vous ajoutez le reste quand vous êtes prêt.'],
+      ['Je n\'ai pas le temps de m\'en occuper.', 'C\'est pour ça que nous existons. Nous créons, installons et reprenons vos fichiers existants. Votre temps sert surtout à valider et à être formé.'],
+      ['Et si le résultat ne me plaît pas ?', 'Vous validez chaque étape avant la suivante : les pistes de logo sont affinées jusqu\'à votre accord, les publications vous sont présentées avant diffusion, le planning est fixé dans le devis.'],
+      ['À qui appartiennent mon site, mes comptes et mes données ?', 'À vous. Fichiers sources, comptes et données clients vous sont remis. Nous choisissons des outils qui respectent la confidentialité de vos données.'],
+      ['Travaillez-vous en dehors de Pointe-Noire ?', 'Oui. Nous intervenons sur site à Pointe-Noire, et à distance pour le reste du pays. Pour les tournages, nous nous déplaçons à Brazzaville et ailleurs selon le projet.'],
+    ])}
+  </div>
+</section>
+${blocCta(r, 'Réservez votre diagnostic gratuit', "20 minutes pour savoir où votre entreprise perd des clients, du temps ou de l'argent, et quoi faire en premier. Gratuit et sans engagement.")}`,
 })
 
 // Liste des solutions
