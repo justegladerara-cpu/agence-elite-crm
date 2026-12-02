@@ -20,7 +20,7 @@ Le responsable du traitement est :
 Agence Elite, enseigne commerciale exploitée par {{AE_SOCIETE}}, {{AE_FORME}}, RCCM {{AE_RCCM}}, NIU {{AE_NIU}}
 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo
 E-mail : contact@agence-elite.fr
-Téléphones : +242 05 522 29 68 et +242 06 808 38 09
+Téléphone et WhatsApp : +242 05 522 29 68
 Représentée par {{AE_REPRESENTANT}}, {{AE_FONCTION}}.
 
 ## 2. Cadre juridique
@@ -188,5 +188,4 @@ Pour toute question sur la présente politique ou sur vos données :
 
 - e-mail : contact@agence-elite.fr ;
 - téléphone ou WhatsApp : +242 05 522 29 68 ;
-- téléphone : +242 06 808 38 09 ;
 - courrier : Agence Elite, 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo.

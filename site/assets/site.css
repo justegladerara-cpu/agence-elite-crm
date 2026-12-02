@@ -3171,3 +3171,226 @@ a.coord:hover strong {
   .legal-nav a:not(.btn) { white-space: nowrap; }
   .legal-pdf { margin: 0 0 0 auto; white-space: nowrap; }
 }
+
+/* Accueil, page de vente (méthode Hormozi) : problème, équation de valeur, offre empilée, bonus, engagements, chemins */
+.douleurs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.douleurs li {
+  display: flex;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: #fff;
+}
+.douleurs li > .ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--rouge-pale);
+  color: var(--rouge);
+}
+.douleurs strong,
+.bonus-carte strong,
+.pile strong {
+  display: block;
+  color: var(--encre);
+  margin-bottom: 4px;
+}
+.equation {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.eq-carte {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 26px;
+  border-radius: var(--rayon);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.eq-carte .ico {
+  width: 28px;
+  height: 28px;
+  color: #ff6b66;
+}
+.offre {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0 48px;
+  padding: 48px;
+  border-radius: 32px;
+  border: 2px solid var(--rouge);
+  background: linear-gradient(160deg, var(--rouge-pale), #fff 60%);
+  box-shadow: var(--ombre);
+}
+.offre-tete {
+  grid-column: 1 / -1;
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+.pile {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.pile li {
+  display: flex;
+  gap: 12px;
+}
+.pile li > .ico {
+  flex: none;
+  color: var(--rouge);
+  margin-top: 3px;
+}
+.offre-prix {
+  align-self: center;
+  padding: 32px;
+  border-radius: var(--rayon);
+  background: var(--noir);
+  color: #d4d4dc;
+}
+.offre-prix p:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.offre-prix strong {
+  font: 800 clamp(28px, 4vw, 40px) / 1 var(--titre);
+  color: #fff;
+}
+.offre-prix .petit {
+  color: #b9b9c4;
+}
+.offre-prix .btn-ligne {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.bonus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.bonus-carte {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--rayon);
+  background: #fff;
+  border: 1px solid var(--ligne);
+}
+.engagements {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid #ffd9d6;
+}
+.engagements .grand {
+  width: 44px;
+  height: 44px;
+  color: var(--rouge);
+  margin-bottom: 12px;
+}
+.engagements .liste-check {
+  margin: 0;
+}
+.chemins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.chemin {
+  padding: 30px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--ligne);
+  background: #fff;
+  box-shadow: var(--ombre);
+}
+.chemin h3 {
+  margin: 14px 0 8px;
+}
+.chemin-liens {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+.chemin-liens a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--encre);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--fond-doux);
+}
+.chemin-liens a:hover {
+  background: var(--rouge-pale);
+  color: var(--rouge-fonce);
+}
+.chemin-liens .ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--rouge);
+}
+.boutons.centre {
+  justify-content: center;
+  margin-top: 36px;
+}
+.lien-secteurs {
+  text-align: center;
+  margin: 28px 0 0;
+}
+@media (max-width: 1000px) {
+  .douleurs,
+  .bonus {
+    grid-template-columns: 1fr 1fr;
+  }
+  .equation {
+    grid-template-columns: 1fr 1fr;
+  }
+  .offre,
+  .engagements {
+    grid-template-columns: 1fr;
+  }
+  .offre-prix {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .douleurs,
+  .bonus,
+  .equation,
+  .chemins {
+    grid-template-columns: 1fr;
+  }
+  .offre {
+    padding: 26px 20px;
+  }
+  .engagements,
+  .chemin {
+    padding: 24px 20px;
+  }
+}

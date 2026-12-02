@@ -16,7 +16,7 @@ La boutique en ligne Elite Store, accessible à l'adresse www.agence-elite.fr/bo
 Agence Elite, enseigne commerciale exploitée par {{AE_SOCIETE}}, {{AE_FORME}}, capital {{AE_CAPITAL}}, RCCM {{AE_RCCM}}, NIU {{AE_NIU}}
 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo
 E-mail : contact@agence-elite.fr
-Téléphones : +242 05 522 29 68 (également WhatsApp) et +242 06 808 38 09
+Téléphone et WhatsApp : +242 05 522 29 68
 
 (ci-après « Agence Elite » ou « nous »).
 
@@ -189,7 +189,6 @@ Notre service client répond à vos questions sur les produits, les commandes, l
 
 - par e-mail : contact@agence-elite.fr ;
 - par téléphone ou WhatsApp : +242 05 522 29 68 ;
-- par téléphone : +242 06 808 38 09 ;
 - sur place : Agence Elite, 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire.
 
 Nous nous efforçons de répondre dans un délai de 48 heures ouvrées. Toute réclamation reçoit une réponse écrite dans un délai de 15 jours.

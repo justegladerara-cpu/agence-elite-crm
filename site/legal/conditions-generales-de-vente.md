@@ -261,5 +261,5 @@ Agence Elite peut modifier les présentes CGV à tout moment. Les CGV applicable
 Agence Elite
 10 avenue Stéphane Tchitchelle, Centre-ville, BP 761, Pointe-Noire, République du Congo
 E-mail : contact@agence-elite.fr
-Téléphones : +242 05 522 29 68 (également WhatsApp) et +242 06 808 38 09
+Téléphone et WhatsApp : +242 05 522 29 68
 Site : https://www.agence-elite.fr
