@@ -1206,6 +1206,19 @@ figcaption {
   object-fit: contain;
 }
 
+.partenaire-module {
+  max-width: 560px;
+  margin: 40px auto 0;
+}
+.partenaire-module h3 {
+  margin: 0 0 16px;
+  text-align: center;
+}
+#siivia-widget > a {
+  display: block;
+  text-align: center;
+}
+
 /* Contact */
 .contact-grille {
   display: grid;

@@ -246,6 +246,14 @@ const bandePartenaires = (r) => {
     <button class="defile-pause" type="button" aria-pressed="false" hidden>${ico('pause', 'i-pause')}${ico('play', 'i-lecture')}<span>Mettre en pause le défilement</span></button>`
 }
 
+// Module officiel du sommet SIIViA Kintélé 2027 (compte à rebours, inscription, programme), chargé depuis siivia-kintele.org.
+// Sans JavaScript ou si leur site ne répond pas, le lien reste affiché. Module relu le 27/12/2026 : ni cookie, ni donnée collectée.
+const moduleSiivia = `<div class="partenaire-module">
+      <h3>Partenaire à la une : SIIViA Kintélé 2027</h3>
+      <div id="siivia-widget" data-lang="fr"><a href="https://siivia-kintele.org/fr">SIIViA Kintélé 2027, site officiel</a></div>
+      <script src="https://siivia-kintele.org/_x/module.js" async></script>
+    </div>`
+
 const blocCta = (r, titre = 'Parlez-nous de votre projet', txt = "Un échange de 20 minutes suffit pour comprendre votre besoin et vous proposer la bonne solution. C'est gratuit et sans engagement.") => `
 <section class="section">
   <div class="conteneur">
@@ -888,6 +896,7 @@ PAGES.push({
   <div class="conteneur">
     <div class="titre-section"><p class="surtitre">Nos partenaires</p><h2>Quelques-uns de nos partenaires</h2></div>
     <ul class="grille-logos">${PARTENAIRES.map(([f, n]) => `<li><img src="${r('assets/img/partenaires/' + f + '.webp')}" alt="${esc(n)}"${taille('partenaires/' + f + '.webp')} loading="lazy" decoding="async"></li>`).join('')}</ul>
+    ${moduleSiivia}
   </div>
 </section>
 ${blocCta(r)}`,

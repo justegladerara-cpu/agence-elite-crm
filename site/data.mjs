@@ -348,6 +348,7 @@ export const PARTENAIRES = [
   ['sihao-transit', 'Sihao Transit'],
   ['levy-services', 'Levy Services'],
   ['sam-service-africa', 'Sam Service Africa'],
+  ['siivia-kintele-2027', 'SIIViA Kintélé 2027'],
 ]
 
 // Photos libres de droits (licence Unsplash), affichées depuis images.unsplash.com
