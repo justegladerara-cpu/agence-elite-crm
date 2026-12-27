@@ -1214,6 +1214,10 @@ figcaption {
   margin: 0 0 16px;
   text-align: center;
 }
+#siivia-widget > a {
+  display: block;
+  text-align: center;
+}
 
 /* Contact */
 .contact-grille {
