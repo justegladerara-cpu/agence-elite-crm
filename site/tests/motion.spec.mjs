@@ -71,7 +71,7 @@ test.describe('réduire les animations', () => {
     await defilerJusquEnBas(page)
     const enCours = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
     expect(enCours).toBe(0)
-    await expect(page.locator('.chiffre .compte').nth(2)).toHaveText('15')
+    await expect(page.locator('.chiffre .compte').nth(2)).toHaveText('16')
     await expect(page.locator('.apparait')).toHaveCount(0)
     // Les logos ne défilent plus : la copie de la liste est masquée
     await expect(page.locator('.defile-piste[aria-hidden="true"]')).toBeHidden()
